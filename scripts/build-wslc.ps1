@@ -21,7 +21,7 @@ if (-not (Test-Path -LiteralPath "V:\Development" -PathType Container)) {
 }
 
 $storageRoot = "V:\Development\go-hostdiscovery"
-$outputDirectory = Join-Path $storageRoot "artifacts\bin"
+$outputDirectory = Join-Path $storageRoot "artifacts\build\local"
 $moduleCache = Join-Path $storageRoot "caches\go-modules"
 $buildCache = Join-Path $storageRoot "caches\go-build-linux"
 $scratch = Join-Path $storageRoot "tmp\build-wslc"
