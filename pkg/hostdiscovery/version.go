@@ -4,7 +4,7 @@ package hostdiscovery
 // Version information for the hostdiscovery library.
 const (
 	// Version is the semantic version of the library.
-	Version = "1.6.2"
+	Version = "1.6.3"
 
 	// VersionMajor is the major version number.
 	VersionMajor = 1
@@ -13,7 +13,7 @@ const (
 	VersionMinor = 6
 
 	// VersionPatch is the patch version number.
-	VersionPatch = 2
+	VersionPatch = 3
 )
 
 // VersionInfo returns the full version string with library name.

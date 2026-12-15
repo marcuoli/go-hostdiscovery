@@ -9,7 +9,7 @@
 
 A comprehensive, multi-protocol host discovery and operating system detection library for Go. Discover live hosts, resolve hostnames, detect operating systems, and identify devices across your network using 9+ protocols—all without requiring administrative privileges or raw sockets.
 
-**Version:** 1.6.2 | **Module/build Go:** 1.27.5
+**Version:** 1.6.3 | **Module/build Go:** 1.27.5
 
 ## 🎯 Why go-hostdiscovery?
 
@@ -110,13 +110,13 @@ and Linux/amd64 (CGO enabled) using isolated modfiles with only the `go`
 directive lowered; application source, dependencies and checksums are unchanged.
 The shipping module still requires Go 1.27.5.
 
-The boundary is the unmodified `codeberg.org/miekg/dns` v0.6.154 module's Go 1.27.0
+The boundary is the unmodified `codeberg.org/miekg/dns` v0.6.158 module's Go 1.27.0
 requirement, also identified by Mingo v0.19.0. In an otherwise identical probe,
 Go 1.26.11 rejects that dependency even after lowering the probe's own directive.
 This establishes a dependency requirement boundary, not a language-level compiler
 failure. Network tests requiring private local configuration are skipped; these
 checks do not qualify native macOS/BSD or every network environment. Checked
-2026-12-10.
+2026-12-15.
 
 ## Build with WSLC
 
