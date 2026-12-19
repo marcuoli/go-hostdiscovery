@@ -9,7 +9,10 @@
 
 A comprehensive, multi-protocol host discovery and operating system detection library for Go. Discover live hosts, resolve hostnames, detect operating systems, and identify devices across your network using 9+ protocols—all without requiring administrative privileges or raw sockets.
 
-**Version:** 1.6.3 | **Module/build Go:** 1.27.5
+**Version:** 1.6.4 | **Module/build Go:** 1.27.5
+
+v1.6.4 corrects raw UDP framing for mDNS and LLMNR reverse lookups, mDNS service
+browsing and LLMNR name lookups. Public APIs and dependencies are unchanged.
 
 ## 🎯 Why go-hostdiscovery?
 

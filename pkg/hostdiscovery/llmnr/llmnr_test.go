@@ -142,7 +142,7 @@ func TestParsePTRResponse_ValidPTR(t *testing.T) {
 		t.Fatalf("msg.Pack: %v", err)
 	}
 
-	hostname := d.parsePTRResponse(msg.Data)
+	hostname := d.parsePTRResponse(msg.Data[dns.MsgPrefixSize:])
 	if hostname != "DESKTOP-PC" {
 		t.Fatalf("expected hostname DESKTOP-PC, got %q", hostname)
 	}
@@ -168,7 +168,7 @@ func TestParsePTRResponse_NonResponseIgnored(t *testing.T) {
 		t.Fatalf("msg.Pack: %v", err)
 	}
 
-	hostname := d.parsePTRResponse(msg.Data)
+	hostname := d.parsePTRResponse(msg.Data[dns.MsgPrefixSize:])
 	if hostname != "" {
 		t.Fatalf("expected empty hostname for non-response message, got %q", hostname)
 	}

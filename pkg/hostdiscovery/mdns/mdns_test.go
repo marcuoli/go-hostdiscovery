@@ -171,7 +171,7 @@ func TestParsePTRResponse_ValidPTR(t *testing.T) {
 		t.Fatalf("msg.Pack: %v", err)
 	}
 
-	hostname := d.parsePTRResponse(msg.Data)
+	hostname := d.parsePTRResponse(msg.Data[dns.MsgPrefixSize:])
 	if hostname != "host.local" {
 		t.Fatalf("expected hostname host.local, got %q", hostname)
 	}

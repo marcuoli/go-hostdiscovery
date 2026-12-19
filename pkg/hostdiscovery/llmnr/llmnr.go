@@ -16,6 +16,8 @@ import (
 	"time"
 
 	"codeberg.org/miekg/dns"
+
+	"github.com/marcuoli/go-hostdiscovery/pkg/hostdiscovery/internal/dnswire"
 )
 
 const (
@@ -102,10 +104,10 @@ func (l *Discovery) queryMulticastPTR(ctx context.Context, reverseName string, t
 	msg.Question = append(msg.Question, &dns.PTR{Hdr: dns.Header{Name: reverseName, Class: dns.ClassINET}})
 	msg.RecursionDesired = false // LLMNR doesn't use recursion
 
-	if err := msg.Pack(); err != nil {
+	data, err := dnswire.Pack(msg)
+	if err != nil {
 		return ""
 	}
-	data := msg.Data
 
 	conn, err := net.ListenPacket("udp4", ":0")
 	if err != nil {
@@ -154,10 +156,10 @@ func (l *Discovery) queryUnicastPTR(ctx context.Context, reverseName string, tar
 	msg.Question = append(msg.Question, &dns.PTR{Hdr: dns.Header{Name: reverseName, Class: dns.ClassINET}})
 	msg.RecursionDesired = false
 
-	if err := msg.Pack(); err != nil {
+	data, err := dnswire.Pack(msg)
+	if err != nil {
 		return ""
 	}
-	data := msg.Data
 
 	conn, err := net.ListenPacket("udp4", ":0")
 	if err != nil {
@@ -187,8 +189,8 @@ func (l *Discovery) queryUnicastPTR(ctx context.Context, reverseName string, tar
 
 // parsePTRResponse parses an LLMNR PTR response using miekg/dns.
 func (l *Discovery) parsePTRResponse(data []byte) string {
-	msg := &dns.Msg{Data: data}
-	if err := msg.Unpack(); err != nil {
+	msg, err := dnswire.Unpack(data)
+	if err != nil {
 		return ""
 	}
 
@@ -223,10 +225,10 @@ func (l *Discovery) LookupName(ctx context.Context, name string) ([]net.IP, erro
 	msg.Question = append(msg.Question, &dns.A{Hdr: dns.Header{Name: name, Class: dns.ClassINET}})
 	msg.RecursionDesired = false
 
-	if err := msg.Pack(); err != nil {
+	data, err := dnswire.Pack(msg)
+	if err != nil {
 		return nil, fmt.Errorf("pack query: %w", err)
 	}
-	data := msg.Data
 
 	conn, err := net.ListenPacket("udp4", ":0")
 	if err != nil {
@@ -253,8 +255,8 @@ func (l *Discovery) LookupName(ctx context.Context, name string) ([]net.IP, erro
 			break
 		}
 
-		respMsg := &dns.Msg{Data: buf[:n]}
-		if err := respMsg.Unpack(); err != nil {
+		respMsg, err := dnswire.Unpack(buf[:n])
+		if err != nil {
 			continue
 		}
 
